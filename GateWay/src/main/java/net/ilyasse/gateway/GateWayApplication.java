@@ -2,12 +2,22 @@ package net.ilyasse.gateway;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+import org.springframework.cloud.client.discovery.ReactiveDiscoveryClient;
+import org.springframework.cloud.gateway.discovery.DiscoveryClientRouteDefinitionLocator;
+import org.springframework.context.annotation.Bean;
 
 @SpringBootApplication
+@EnableDiscoveryClient
 public class GateWayApplication {
 
     public static void main(String[] args) {
         SpringApplication.run(GateWayApplication.class, args);
+    }
+
+    @Bean
+    public DiscoveryClientRouteDefinitionLocator dynamicConfig(ReactiveDiscoveryClient discCl, DiscoveryLocatorProperties prop){
+        return new DiscoveryClientRouteDefinitionLocator(discCl,prop);
     }
 
 }
