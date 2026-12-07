@@ -1,0 +1,105 @@
+<div class="container">
+
+  <aside class="sidebar">
+    <h2>BankApp</h2>
+
+    <button (click)="showSection('accueil')">Accueil</button>
+    <button (click)="showSection('beneficiaires')">Bénéficiaires</button>
+    <button (click)="showSection('virements')">Virements</button>
+    <button (click)="showSection('chatbot')">Assistant</button>
+  </aside>
+
+  <main class="content">
+
+    <h1>Gestion bancaire</h1>
+
+    <!-- ACCUEIL -->
+    <section *ngIf="activeSection === 'accueil'">
+      <h2>Tableau de bord</h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Bénéficiaires</h3>
+          <p>{{ beneficiaries.length }}</p>
+        </div>
+
+        <div class="card">
+          <h3>Virements</h3>
+          <p>{{ transfers.length }}</p>
+        </div>
+
+        <div class="card">
+          <h3>Virements exécutés</h3>
+          <p>{{ transfers.length - 2 }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFICIAIRES -->
+    <section *ngIf="activeSection === 'beneficiaires'">
+      <h2>Liste des bénéficiaires</h2>
+
+      <table>
+        <tr>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>RIB</th>
+          <th>Type</th>
+        </tr>
+
+        <tr *ngFor="let b of beneficiaries">
+          <td>{{ b.nom }}</td>
+          <td>{{ b.prenom }}</td>
+          <td>{{ b.rib }}</td>
+          <td>{{ b.type }}</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- VIREMENTS -->
+    <section *ngIf="activeSection === 'virements'">
+      <h2>Liste des virements</h2>
+
+      <table>
+        <tr>
+          <th>Compte source</th>
+          <th>Compte destination</th>
+          <th>Montant</th>
+          <th>État</th>
+        </tr>
+
+        <tr *ngFor="let t of transfers">
+          <td>{{ t.source }}</td>
+          <td>{{ t.destination }}</td>
+          <td>{{ t.montant }} DH</td>
+          <td>{{ t.etat }}</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- CHATBOT -->
+    <section *ngIf="activeSection === 'chatbot'">
+      <h2>Assistant bancaire</h2>
+
+      <div class="chat">
+        <div *ngFor="let m of messages"
+             [class.user]="m.sender === 'user'"
+             [class.bot]="m.sender === 'bot'">
+          {{ m.text }}
+        </div>
+      </div>
+
+      <div class="message-box">
+        <input
+          type="text"
+          placeholder="Écrivez votre message..."
+          [value]="message"
+          (input)="message = $any($event.target).value"
+          (keyup.enter)="sendMessage()">
+
+        <button (click)="sendMessage()">Envoyer</button>
+      </div>
+    </section>
+
+  </main>
+</div>
